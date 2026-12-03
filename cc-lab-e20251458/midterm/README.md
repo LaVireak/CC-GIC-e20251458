@@ -31,4 +31,4 @@
 - The console shows **Encryption: Enabled** on `restored-db`. I did not turn encryption off when I created `midterm-db`, and the restored instance kept that setting.
 
 ## Clean-Up Confirmation
-- [ ] `midterm-db`, `restored-db`, `midterm-db-snap`, `midterm-db-subnets`, `rds-client`, `db-sg`, `client-sg`, `rds-igw`, and `rds-vpc` deleted.
+- [x] `midterm-db`, `restored-db`, `midterm-db-snap`, `midterm-db-subnets`, `rds-client`, `db-sg`, `client-sg`, `rds-igw`, and `rds-vpc` deleted.
