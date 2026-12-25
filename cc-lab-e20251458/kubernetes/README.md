@@ -42,7 +42,7 @@
 ## 8. Application on AWS
 
 - **Web address:** `http://aab5d1ee993e246d19793cafe38e93bc-82330393.us-east-1.elb.amazonaws.com:8080`
-- **Tested by:** alone
+- **Tested by:** team 16 (Room 20), 7 of 7 tests passed. The tests ran on a second cluster at `http://a4943683ffaa24aa491aa153422a6dd9-1343063587.us-east-1.elb.amazonaws.com:8080`. The web address above and screenshot 08 belong to the first cluster.
 
 ![The load balancer with the DNS name of my web address](images/08-load-balancer.png)
 
@@ -86,6 +86,7 @@
 - I ran the `git add` and `git commit` commands inside CloudShell first, so they failed with "No such file or directory". They belong in Git Bash on my PC. After I pushed from there, `git clone` worked in CloudShell.
 - My first `REPO=$(...)` command broke when it wrapped onto two lines. I ran `echo $REPO` to confirm the value and retyped the command as one line.
 - I ran the first `kubectl drain` in Git Bash, which was still pointed at the local `docker-desktop` cluster, and got "nodes not found". I repeated it in CloudShell, where `kubectl` points at EKS.
+- The live tests in the room need a running cluster, and I had already cleaned up. I rebuilt the cluster, the node group and the ECR image, deployed with my team code `T16-9WH9`, passed all seven tests, then cleaned up again.
 - The drain printed "Cannot evict pod as it would violate the pod's disruption budget" for the `metrics-server` pod. It retried by itself and finished with `drained`.
 
 ## AI note (optional)
