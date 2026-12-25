@@ -1,4 +1,4 @@
-# Submission: Kubernetes and Amazon EKS
+# Submission — Kubernetes and Amazon EKS
 
 - **Student name:** La Vireak
 - **Student ID:** e20251458
@@ -7,7 +7,7 @@
 
 ---
 
-# Part 1: Kubernetes on my computer
+# Part 1 — Kubernetes on my computer
 
 ## 1. Local cluster
 
@@ -25,7 +25,7 @@
 
 ![Campus Tickets v2 with my student ID](images/04-local-v2.png)
 
-# Part 2: Amazon EKS
+# Part 2 — Amazon EKS
 
 ## 5. EKS cluster
 
@@ -61,24 +61,34 @@
 
 ## Questions
 
-1. The Deployment did it, through the ReplicaSet it creates. The ReplicaSet keeps watching the pods that carry the label `app: tickets-web`. When I deleted one, it counted two pods where the file asks for three, so it started a new one.
+1. You deleted a pod and a new one appeared. Which Kubernetes object made that happen, and how did it know that a pod was missing?
 
-2. `kubectl apply` makes the cluster match the file, and the file still said `replicas: 3`. The `kubectl scale` command changed only the live cluster, so the next apply reset it. To keep five pods I would change `replicas` to 5 in `deployment.yaml`.
+   **Answer:** The Deployment did it, through the ReplicaSet it creates. The ReplicaSet keeps watching the pods that carry the label `app: tickets-web`. When I deleted one, it counted two pods where the file asks for three, so it started a new one.
 
-3. A new pod gets traffic only after `/whoami` answers. During the update the old pods kept serving requests until the new pod passed the probe, and only then did Kubernetes remove an old one.
+2. You scaled to five pods, but after you applied version 2 there were three. Why? What should you change to keep five?
 
-4. On my computer, `type: LoadBalancer` gave me `localhost:8080` through Docker Desktop. On AWS, the same file made an Elastic Load Balancer, and its DNS name (ending in `.elb.amazonaws.com`) appeared as the `EXTERNAL-IP`.
+   **Answer:** `kubectl apply` makes the cluster match the file, and the file still said `replicas: 3`. The `kubectl scale` command changed only the live cluster, so the next apply reset it. To keep five pods I would change `replicas` to 5 in `deployment.yaml`.
 
-5. On EKS I had to create the node group myself: pick `t3.medium`, set the size to 2 and choose the node role. I also had to connect `kubectl` to the cluster. With Fargate in Lab 9, AWS ran the servers for me. The advantage of Kubernetes is that the same two YAML files ran unchanged on my laptop and on AWS, and it replaced pods and moved them off a drained node without my help.
+3. The site kept answering during the update to version 2. Explain the part of the `readinessProbe` in this.
 
-## Problems and how I solved them
+   **Answer:** A new pod gets traffic only after `/whoami` answers. During the update the old pods kept serving requests until the new pod passed the probe, and only then did Kubernetes remove an old one.
+
+4. `service.yaml` is the same file in both parts. What did it create on your computer, and what did it create on AWS?
+
+   **Answer:** On my computer, `type: LoadBalancer` gave me `localhost:8080` through Docker Desktop. On AWS, the same file made an Elastic Load Balancer, and its DNS name (ending in `.elb.amazonaws.com`) appeared as the `EXTERNAL-IP`.
+
+5. Compare EKS with the ECS service on Fargate from Lab 9. Name one thing you had to manage in this lab that Fargate managed for you, and one advantage of using Kubernetes.
+
+   **Answer:** On EKS I had to create the node group myself: pick `t3.medium`, set the size to 2 and choose the node role. I also had to connect `kubectl` to the cluster. With Fargate in Lab 9, AWS ran the servers for me. The advantage of Kubernetes is that the same two YAML files ran unchanged on my laptop and on AWS, and it replaced pods and moved them off a drained node without my help.
+
+## Problems and how I solved them (optional)
 
 - I ran the `git add` and `git commit` commands inside CloudShell first, so they failed with "No such file or directory". They belong in Git Bash on my PC. After I pushed from there, `git clone` worked in CloudShell.
 - My first `REPO=$(...)` command broke when it wrapped onto two lines. I ran `echo $REPO` to confirm the value and retyped the command as one line.
 - I ran the first `kubectl drain` in Git Bash, which was still pointed at the local `docker-desktop` cluster, and got "nodes not found". I repeated it in CloudShell, where `kubectl` points at EKS.
 - The drain printed "Cannot evict pod as it would violate the pod's disruption budget" for the `metrics-server` pod. It retried by itself and finished with `drained`.
 
-## AI note
+## AI note (optional)
 
 My AI assistant told me that the node group page was not enough for screenshot 07 and that I needed the Compute tab with the two nodes marked Ready. I compared this with the screenshot table in the instructions, then took the screenshot again from the node list.
 
